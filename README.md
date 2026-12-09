@@ -12,8 +12,6 @@ undersells this model.** About two-thirds of the apparent errors (25,648 of
 differently. Part of that is a 3 m registration offset between the reference
 and the 2023 imagery, which has nothing to do with the model.
 
-**[Open the interactive web map (ArcGIS Online)](https://www.arcgis.com/apps/mapviewer/index.html?webmap=5c73967cd06548b39bc8ebc29a5ffed0)**: every detected building, coloured by flood zone, over imagery.
-
 ![Layout](outputs/figures/layout.png)
 
 ## Results
@@ -82,7 +80,7 @@ would need the small-building gap fixed first.
 | 2. Reference data | `get_reference.py` | USA Structures (Esri Living Atlas) and FEMA NFHL flood zones via paged REST queries. |
 | 3. Detection | `detect_buildings.py` | *Detect Objects Using Deep Learning* with Esri's **Building Footprint Extraction – USA** model, on the GPU (RTX 4050 laptop, **76 min for the whole city**). Low 0.3 cut-off with confidence kept, then *Non Maximum Suppression* across tile seams: 120,350 raw → 92,790 → 69,605 in city. Resumes per tile. |
 | 4. Evaluation | `evaluate.py` + `geoai_metrics.py` | COCO-style one-to-one matching at IoU ≥ 0.5, precision–recall sweep, average precision, recall by size and occupancy, median registration offset and an offset-corrected re-score. Both datasets are filtered to the same ≥ 450 sq ft minimum and the same "centre inside the city" rule. |
-| 5. Outputs | `make_figures.py`, `make_aprx.py`, `publish_agol.py` | README figures, an ArcGIS Pro project with a print layout, and the public web map. |
+| 5. Outputs | `make_figures.py`, `make_aprx.py`, `publish_agol.py` | README figures, an ArcGIS Pro project with a print layout, and an ArcGIS Online web map (needs an account). |
 
 `run_city.sh` chains steps 1, 3 and 4 so they run unattended (it keeps the
 laptop awake and resumes after interruptions).
